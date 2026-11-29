@@ -1,0 +1,29 @@
+{
+  "name": "odin-messenger-backend",
+  "version": "1.0.0",
+  "description": "The Odin Project Messenger Backend",
+  "keywords": [
+    "The",
+    "Odin",
+    "Project",
+    "Messenger",
+    "Express",
+    "Prisma",
+    "Node"
+  ],
+  "homepage": "https://github.com/Michanoku/odin-messenger-backend#readme",
+  "bugs": {
+    "url": "https://github.com/Michanoku/odin-messenger-backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Michanoku/odin-messenger-backend.git"
+  },
+  "license": "ISC",
+  "author": "Michael Werker",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
