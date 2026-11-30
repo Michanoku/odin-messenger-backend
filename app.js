@@ -1,7 +1,9 @@
-import "dotenv/config"
+import "dotenv/config";
 
 import express from "express";
+import passport from "passport";
 import morgan from "morgan";
+import "./config/passport.js";
 
 const app = express();
 
@@ -10,6 +12,7 @@ if (process.env.NODE_ENV !== "test") {
   app.use(morgan("dev"));
 }
 
+passport.use(strategy);
 // Use JSON
 app.use(express.json());
 

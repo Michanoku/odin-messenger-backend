@@ -1,5 +1,5 @@
 // Simple Prisma 8 DB connection test
-import { db } from "../lib/prisma.js";
+import { db } from "../config/prisma.js";
 
 test("db connection", async () => {
   const runtime = await db.connect();
