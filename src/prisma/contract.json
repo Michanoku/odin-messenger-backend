@@ -820,8 +820,8 @@
                   "prefix": "message_exactly_one_destination"
                 },
                 {
-                  "expression": "(\n      (message IS NOT NULL AND length(trim(message)) > 0)\n      OR\n      (imageURL IS NOT NULL AND length(trim(\"imageURL\")) > 0)\n    )",
-                  "name": "message_or_image_required_5ef23bb0",
+                  "expression": "(\n      (\"message\" IS NOT NULL AND length(trim(message)) > 0)\n      OR\n      (\"imageURL\" IS NOT NULL AND length(trim(\"imageURL\")) > 0)\n    )",
+                  "name": "message_or_image_required_5dfa7019",
                   "prefix": "message_or_image_required"
                 }
               ],
@@ -1196,7 +1196,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ab7cb7d46482484cd1e78236057a17bf7415c3f8d63d78396da46c791dba1515"
+    "storageHash": "c477fa5246c5ea1d4e74a3373b3c64035e2310ae3b07133b46fbe5a3b28baa55"
   },
   "execution": {
     "executionHash": "42261d3dc76915e8a7e08145312aae04d2e3f4d2082ff5cd3749395d8d432f17",

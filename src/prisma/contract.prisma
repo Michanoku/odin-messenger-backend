@@ -53,9 +53,9 @@ model Message {
   @@index([groupId, createdAt])
 
   @@check(expression: sql`(
-      (message IS NOT NULL AND length(trim(message)) > 0)
+      ("message" IS NOT NULL AND length(trim(message)) > 0)
       OR
-      (imageURL IS NOT NULL AND length(trim("imageURL")) > 0)
+      ("imageURL" IS NOT NULL AND length(trim("imageURL")) > 0)
     )`, name: "message_or_image_required")
 
   @@check(expression: sql`(
