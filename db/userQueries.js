@@ -4,4 +4,8 @@ async function findUserByEmail() {
   // TODO
 }
 
-export { findUserByEmail };
+async function findUserById() {
+  // TODO
+}
+
+export { findUserByEmail, findUserById };

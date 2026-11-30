@@ -3,18 +3,25 @@ import "dotenv/config";
 import express from "express";
 import passport from "passport";
 import morgan from "morgan";
+
+// Import configs
+import sessionMiddleware from "./config/session.js";
 import "./config/passport.js";
 
 const app = express();
 
-// Use morgan if we are not testing
+// Don't use morgan in testing to not clog up the log
 if (process.env.NODE_ENV !== "test") {
-  app.use(morgan("dev"));
+app.use(morgan("dev"));
 }
 
-passport.use(strategy);
-// Use JSON
+// JSON
 app.use(express.json());
+
+// Session and Passport
+app.use(sessionMiddleware);
+app.use(passport.initialize());
+app.use(passport.session());
 
 // JSON 404 handler
 app.use((req, res) => {
