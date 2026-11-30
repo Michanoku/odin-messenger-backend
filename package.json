@@ -27,7 +27,7 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "lint": "eslint .",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "NODE_ENV=test npx prisma db update && node --experimental-vm-modules node_modules/jest/bin/jest.js --detectOpenHandles",
     "contract:emit": "prisma contract emit"
   },
   "dependencies": {
