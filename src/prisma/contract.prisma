@@ -1,21 +1,91 @@
 // use prisma-8
+enum UserStatus {
+  OFFLINE
+  ONLINE
+  AWAY
+  BUSY
+}
+
+enum GroupRole {
+  MEMBER
+  ADMIN
+}
 
 model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
+  id            String             @id @onCreate(cuid(2))
+  email         String             @unique
+  username      String
+  sent          Message[]          @relation("SentMessages")
+  received      Message[]          @relation("ReceivedMessages")
+  memberships   GroupMember[]
+  reactions     Reaction[]
+  status        UserStatus         @default(OFFLINE)
+  statusMessage String?
+  createdAt     DateTime           @default(now()) @onCreate(now())
+  updatedAt     temporal.UpdatedAt
+}
+
+model Group {
+  id        String             @id @onCreate(cuid(2))
   name      String?
-  posts     Post[]
+  members   GroupMember[]
+  messages  Message[]          @relation("GroupMessages")
   createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Message {
+  id          String             @id @onCreate(cuid(2))
+  message     String?
+  imageURL    String?
+  senderId    String
+  sender      User               @relation("SentMessages", fields: [senderId], references: [id])
+  recipientId String?
+  recipient   User?              @relation("ReceivedMessages", fields: [recipientId], references: [id])
+  groupId     String?
+  group       Group?             @relation("GroupMessages", fields: [groupId], references: [id])
+  reactions   Reaction[]
+  createdAt   DateTime           @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+
+  @@index([senderId, createdAt])
+  @@index([recipientId, createdAt])
+  @@index([groupId, createdAt])
+
+  @@check(expression: sql`(
+      (message IS NOT NULL AND length(trim(message)) > 0)
+      OR
+      (imageURL IS NOT NULL AND length(trim("imageURL")) > 0)
+    )`, name: "message_or_image_required")
+
+  @@check(expression: sql`(
+      ("recipientId" IS NOT NULL AND "groupId" IS NULL)
+      OR
+      ("recipientId" IS NULL AND "groupId" IS NOT NULL)
+    )`, name: "message_exactly_one_destination")
+}
+
+model GroupMember {
+  userId   String
+  groupId  String
+  user     User      @relation(fields: [userId], references: [id])
+  group    Group     @relation(fields: [groupId], references: [id])
+  status   GroupRole @default(MEMBER)
+
+  joinedAt DateTime  @default(now())
+
+  @@id([userId, groupId])
+  @@index([groupId])
+}
+
+model Reaction {
+  userId    String
+  messageId String
+  user      User     @relation(fields: [userId], references: [id])
+  message   Message  @relation(fields: [messageId], references: [id])
+  emoji     String
+  createdAt DateTime @default(now()) @onCreate(now())
+
+  @@id([userId, messageId])
+  @@index([messageId])
 }
