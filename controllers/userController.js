@@ -17,7 +17,7 @@ const validateRegister = [
     .withMessage("Email must be 255 characters or fewer")
     .custom(async (value) => {
       // Make sure the email is not already in the system
-      const existingUser = await db.lookupUser({ email: value });
+      const existingUser = await db.findUser({ email: value });
       if (existingUser) {
         throw new Error("Email already registered.");
       }
@@ -32,7 +32,7 @@ const validateRegister = [
     .withMessage("Username must be between 3 and 32 characters.")
     .custom(async (value) => {
       // Make sure the username isn't already in the system
-      const existingUser = await db.lookupUser({ username: value });
+      const existingUser = await db.findUser({ username: value });
       if (existingUser) {
         throw new Error("Username already exists.");
       }

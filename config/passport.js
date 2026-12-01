@@ -12,7 +12,7 @@ const verifyCallback = async (email, password, done) => {
       return done(null, false);
     }
 
-    const validPassword = await validatePassword(password, user.passwordHash);
+    const validPassword = await validatePassword(password, user.hash);
 
     if (!validPassword) {
       return done(null, false);

@@ -8,6 +8,9 @@ import morgan from "morgan";
 import sessionMiddleware from "./config/session.js";
 import "./config/passport.js";
 
+// Import routes
+import userRoutes from "./routes/userRoutes.js";
+
 const app = express();
 
 // Don't use morgan in testing to not clog up the log
@@ -22,6 +25,9 @@ app.use(express.json());
 app.use(sessionMiddleware);
 app.use(passport.initialize());
 app.use(passport.session());
+
+// Routes
+app.use("/user", userRoutes);
 
 // JSON 404 handler
 app.use((req, res) => {
