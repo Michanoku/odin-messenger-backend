@@ -1,12 +1,12 @@
 // The local setup for passport, used then the user logs in with their credentials
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
-import { findUserByEmail, findUserById } from "../db/userQueries.js";
+import { findUser } from "../db/userQueries.js";
 import { validatePassword } from "../lib/passwordUtils.js";
 
 const verifyCallback = async (email, password, done) => {
   try {
-    const user = await findUserByEmail(email);
+    const user = await findUser({ email });
 
     if (!user) {
       return done(null, false);
@@ -43,7 +43,7 @@ passport.serializeUser((user, done) => {
 // Retrieve the user from the session
 passport.deserializeUser(async (id, done) => {
   try {
-    const user = await findUserById(id);
+    const user = await findUser({ id });
 
     if (!user) {
       return done(null, false);
