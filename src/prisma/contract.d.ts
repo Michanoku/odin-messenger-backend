@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'c477fa5246c5ea1d4e74a3373b3c64035e2310ae3b07133b46fbe5a3b28baa55'>;
+  StorageHashBase<'cd275bb746c52a19dbbc1dceac0db87803a4825837c55bd47e97e6216eb6e69a'>;
 export type ExecutionHash =
   ExecutionHashBase<'42261d3dc76915e8a7e08145312aae04d2e3f4d2082ff5cd3749395d8d432f17'>;
 export type ProfileHash =
@@ -378,6 +378,7 @@ export namespace Models {
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
+    hash: FieldOutputTypes['public']['User']['hash'];
     id: FieldOutputTypes['public']['User']['id'];
     status: FieldOutputTypes['public']['User']['status'];
     statusMessage: FieldOutputTypes['public']['User']['statusMessage'];
@@ -751,6 +752,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly hash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -1117,6 +1124,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly hash: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1194,6 +1205,7 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly email: { readonly column: 'email' };
+                readonly hash: { readonly column: 'hash' };
                 readonly id: { readonly column: 'id' };
                 readonly status: { readonly column: 'status' };
                 readonly statusMessage: { readonly column: 'statusMessage' };

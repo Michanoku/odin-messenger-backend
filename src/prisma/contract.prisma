@@ -15,6 +15,7 @@ model User {
   id            String             @id @onCreate(cuid(2))
   email         String             @unique
   username      String
+  hash          String
   sent          Message[]          @relation("SentMessages")
   received      Message[]          @relation("ReceivedMessages")
   memberships   GroupMember[]

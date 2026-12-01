@@ -513,6 +513,13 @@
                   "kind": "scalar"
                 }
               },
+              "hash": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -627,6 +634,9 @@
                 },
                 "email": {
                   "column": "email"
+                },
+                "hash": {
+                  "column": "hash"
                 },
                 "id": {
                   "column": "id"
@@ -1118,6 +1128,11 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "hash": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1196,7 +1211,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "c477fa5246c5ea1d4e74a3373b3c64035e2310ae3b07133b46fbe5a3b28baa55"
+    "storageHash": "cd275bb746c52a19dbbc1dceac0db87803a4825837c55bd47e97e6216eb6e69a"
   },
   "execution": {
     "executionHash": "42261d3dc76915e8a7e08145312aae04d2e3f4d2082ff5cd3749395d8d432f17",
